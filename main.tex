@@ -1,0 +1,359 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --------------------------------------------------------
+%  _____           
+% |_   _|_ _ _   _ 
+%   | |/ _` | | | |
+%   | | (_| | |_| |
+%   |_|\__,_|\__,_|
+%
+% LaTeX2e Template
+% Version 2.6.0 (21/04/2026)
+%
+% Author: 
+% Guillermo Jimenez (memo.notess1@gmail.com)
+% 
+% License:
+% Creative Commons CC BY 4.0
+% --------------------------------------------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% --------------------------------------------------------
+% Github Repository:
+% https://github.com/MemoJimenez/Tau-class
+% --------------------------------------------------------
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[9pt,a4paper,twocolumn,twoside]{tau-class/tau}
+\usepackage[english]{babel}
+
+% Spanish babel recomendation
+% \usepackage[spanish,es-nodecimaldot,es-noindentfirst]{babel} 
+
+%----------------------------------------------------------
+% Title & Authors/Affiliations
+%----------------------------------------------------------
+
+\doctype{Summary}
+\title{Quantitative Notes}
+
+%----------------------------------------------------------
+
+\author[a,1]{Bryan L.A.\thanks{(Bryan L.A.)}}
+
+%----------------------------------------------------------
+% Document-, Footer- information
+%----------------------------------------------------------
+
+\dates{This manuscript was compiled on \today}
+
+%----------------------------------------------------------
+
+\footinfo{Tau-class (v.2.6)}
+\theday{\today}
+\organization{github.com/bryanlear}
+\leadauthor{Bryan L.A.}
+
+\begin{abstract}
+    NOTES 2026
+\end{abstract}
+%----------------------------------------------------------
+
+\begin{document}
+		
+    \maketitle 
+    \thispagestyle{firststyle}
+    
+%----------------------------------------------------------
+
+\section{Database Theory}
+
+\begin{itemize}
+    \item \textbf{Quantifier:} e.g., $\forall$, $\exists$
+    \item \textbf{Non-logical object:} A language is divided into \textit{logical}, which have a fixed universal meaning, and \textit{non-logical} symbols, which depend on the specific domain or context being modeled. 
+    \item \textbf{Non-logical categories:}
+    \begin{itemize}
+        \item Individual constants
+        \item Properties or relations applied to objects (e.g., $P(x)$ for $x$ is prime)
+        \item Functions
+    \end{itemize}
+    \item \textbf{Quantified variables} are bound by a quantifier (\textbf{free variable} $\rightarrow$ \textit{Quantifier} $\rightarrow$ \textbf{domain bound variable})
+\end{itemize}
+
+First-order logic (predicate calculus) is a type of formal system (Abstract structure and formalization of an axiomatic system used for deducing, using rules of inference, theorems from axioms.).
+    It uses quantified variables over non-logical objects and allows the use of sentences that contain variables.
+    
+\vspace{0.3cm}
+
+$\bullet$ \textbf{Relation:} Set of tuples ($d_1,d_2,...d_n$) where each elements $d_j$ is a member of $D_j$, a data domain.
+
+\textbf{recap}: Tuple is defined as set of \textit{ordered pairs} where  each pair links a specific \textit{attribute name} to a corresponding \textbf{value}.
+
+e.g., Relation schema $R=\{A_1,A_2,...,A_n\}$ is set of ordered pairs that map each attribute $A_i \mapsto$ to an element of its domain $D_i$.
+
+$$t=\{(A_1,v_1),(A_2, v_2),(A_n,v_n)\}$$
+
+where $v_i \in dom(A_i)$
+
+\vspace{0.1cm}
+
+e.g., 
+
+$$t=\{(UserID, 100), (Username, 'homer'), (JoinDate, 1939-09-01)\}$$
+
+\vspace{0.2cm}
+
+100, homer, and 1939-09-01 belong to different domains: Integers, strings, dates.
+
+\vspace{0.3cm}
+
+$\bullet$ \textbf{Relational Model (RM):} Approach to managing data using and language consistent with first-order predicate logic. All data are represented in terms of tuples grouped into relations.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.75\columnwidth]{figures/relations.png}
+        \caption{Relation (table), tuple (row), and attribute (column). $https://en.wikipedia.org/wiki/Relation_(database)$}
+        \label{fig:figure}
+    \end{figure}
+
+       \begin{table}[H]
+        	\caption{Example table}
+        	\label{tab:table}
+        	\begin{tabular}{
+        		>{\raggedright\arraybackslash}p{0.25\columnwidth}
+        		>{\raggedright\arraybackslash}p{0.30\columnwidth}
+        		>{\raggedright\arraybackslash}p{0.31\columnwidth}
+        	}
+        	\toprule
+        	\textbf{Attribute:} \inlinecode{UserID} (Integer) & \textbf{Attribute:} \inlinecode{Username} (String) & \textbf{Attribute:} \inlinecode{JoinDate} (Date) \\
+        	\midrule
+        	100 & homer & 1939-09-01 \\
+        	30 & seconds & 2000-01-01 \\
+        	\bottomrule
+        	\end{tabular}
+        	\tabletext{Relational database table.}
+        \end{table}
+
+$\bullet$ \textbf{Declarative language:} Describe what data to retrieve or modify, not how to structurally find it.
+
+$\bullet$ \textbf{Structured Query Language:} standardized language used to implement and manipulate the theoretical concepts defined by the \textbf{relational model}. It translates mathematical \textbf{set theory} into computer terms. 
+
+\textbf{SQL} is inefficient with \textit{deep hierarchical data} (social networks, complex supply chains) and \textit{unstructured} text blocks or video streams (very inefficient in highly structured relational columns).
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    block/.style={
+        rectangle, 
+        draw, 
+        fill=blue!5, 
+        text width=7cm, 
+        text centered, 
+        rounded corners, 
+        minimum height=1cm,
+        font=\sffamily
+    },
+    line/.style={
+        draw, 
+        -stealth, 
+        thick
+    }
+]
+
+    % Nodes
+    \node [block] (input) at (0, 0) {\textbf{[SQL Query Input]}};
+    \node [block] (parser) at (0, -1.8) {\textbf{[Parser \& Lexer]} \\ (Syntax validation)};
+    \node [block] (optimizer) at (0, -3.8) {\textbf{[Query Optimizer]} \\ (Evaluates cost-based algebraic execution paths)};
+    \node [block] (plan) at (0, -6.0) {\textbf{[Execution Plan]} \\ (Selects algorithms: Hash Joins, Index Scans, etc.)};
+    \node [block] (output) at (0, -8.0) {\textbf{[Data Output]}};
+
+    % Arrows
+    \path [line] (input) -- (parser);
+    \path [line] (parser) -- (optimizer);
+    \path [line] (optimizer) -- (plan);
+    \path [line] (plan) -- (output);
+
+\end{tikzpicture}
+\end{figure}
+
+\section{Physics-Informed Neural Networks (PINNs)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/physics-informed.png}
+     \caption{PINNs. $https://www.mathworks.com/discovery/physics-informed-neural-networks.html$}
+    \label{fig:figure2}
+\end{figure}
+
+NNs that incorporate physical laws described by differential equations into their loss functions to guide the learning process towards solutions that are more consistent with the underlying physics.
+
+\textbf{Limitations:}
+$\bullet$ Limited convergence theory
+$\bullet$ Lack of unified training strategies
+$\bullet$ Computational cost of calculating high-order derivatives
+$\bullet$ Difficulty learning high-frequency and multiscale components of PDE solutions
+
+\begin{note}
+    Suppose there is an unknown function:
+    $$u(x,t)$$
+    where, $x=$ space, $t=$ time, $u(x,t)=$ quantity of interest
+
+    \vspace{0.2cm}
+
+    \textbf{e.g.,} Infected population density, morphogen concentration, velocity/pressure, option price, stress/displacement
+\end{note}
+
+\subsection{NN vs. PINN}
+
+\begin{equation}
+    L_{data} = \frac{1}{N}|u_{\theta}(x_i,t_i)-u_i|^2
+\end{equation}
+
+\begin{equation}
+    L_{total} = L_{data}*L_{pyshics} + \lambda_{boundary}*L_{boundary} + \lambda_{initial}*L_{initial}
+\end{equation}
+
+\vspace{0.3cm}
+
+PINN is punished if it violates the governing equation
+
+\begin{enumerate}
+    \item Fit observed data
+    \item Satisfy the differential equation
+    \item Respect boundary conditions 
+    \item Respect initial conditions
+\end{enumerate}
+
+\begin{tauenv}[frametitle=Example]
+    Suppose a molecule diffuses through tissue:
+
+    \vspace{0.2cm}
+
+    Let: $c(x,t)$ be the concentration (e.g., drug, morphogen, nutrient, viral particle, metabolite)
+
+    \vspace{0.2cm}
+
+    Diffusion is: $\frac{\partial c}{\partial t}=D \frac{\partial^2 c}{\partial x^2}$
+
+    \vspace{0.2cm}
+
+    A standard NN can badly interpolate if the concentration measurements are only available for a few locations.
+
+
+    \textbf{PINN residual}
+    
+    $$r_{\theta}(x,t) = \frac{\partial c_{\theta}}{\partial t}-D\frac{\partial^2 c_{\theta}}{\partial x^2}$$
+
+    \textbf{Physics Loss:} 
+    $$\mathcal{L}_{physics}=
+    \frac{1}{N_r}
+    \sum_{j=1}^{N_r}
+    |r_\theta(x_j,t_j)|^2$$
+
+     \vspace{0.2cm}
+
+     Suppose now a drug is injected at the center of a tissue region. Initial condition: $c(x,0)=exp(-100(x-0.5)^2)$
+     Drug starts concentrated around $x=0.5$. Over time it spreads out and PINN learns a smooth concentration field: $c_{\theta}(x,t)$. It fits measured concentrations and obeys diffusion.
+
+\end{tauenv}
+
+\section{Gene Regulatory Networks - Handbook of Computational Molecular Biology, 2006}
+
+$\bullet$ \textbf{Topology} of a network defines the connections between nodes and can be a starting point for modelling.
+Rule in gene network modelling: THere is a small constant number of edges per node, much smaller than the total number of nodes $\rightarrow$ Genes are regulates by a small constant number of other genes (5-10 in eukaryotes).
+
+Sparse property is used to prune search space during network inference.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/layers_network.png}
+    \caption{Gene Network}
+    \label{fig:gene_net}
+\end{figure}
+
+$\bullet$ \textbf{Noise}: Part of gene networks as they are emerging properties of biochemical reactions which are stochastic by nature. In some cases noise enhances functional characteristics of the networks and hence may have a role in network evolution.
+
+\vspace{0.1cm}
+
+\textbf{Microarray experiments:}
+
+\begin{itemize}
+    \item \textit{Time-course experiments:} To observe change in gene expression over time.
+    \item \textit{Perturbation experiments:} To observe effects of a change or treatment on the cell and used for understanding genetic causes for observed differences between cell/tissue types or responses of pathways to disruptions.
+\end{itemize}
+
+Genes x expression matrix. Each column corresponds to an array/gene-chip/experiment and it may contain multiple experiments it there were replicates (time points or perturbations). Genes/rows are gene expression profiles.
+
+\vspace{0.2cm}
+
+In gene expression analysis, the biological sampling unit is usually the array/sample/experiment, not the gene. Genes expression profiles are features.
+
+$\bullet$ \textbf{RECAP: Dimensionality curse:} A dataset with too many variables/features compared with the number of observations $n \gg m$
+
+\vspace{0.2cm}
+
+$\bullet$ \textbf{Combinatorial models:} Study systems by considering combinations, arrangements, subsets, or discrete configurations of elements:
+\begin{itemize}
+    \item Which elements interact and which are selected?
+    \item Which order do things occur?
+    \item Which combinations produce a certain outcome
+    \item How many possible configurations exist
+    \item Which configuration is optimal
+\end{itemize}
+
+But, the number of possible combinations grows very fast. With $n$ elements, the number of possible subsets is: $2^n$ so with 20 genes: $2^{20}=1,048,576$ $\rightarrow$ Combinatorial explosion. 
+One must therefore use constraints, heuristics, regularization, prior biological knowledge, optimization methods.
+
+\section{Factor analysis}
+
+It works by decomposing the total variance observed variables to extract shared underlying dimensions. 
+
+It models each observed variable as a linear combination of common factors plus a unique error term using matrix algebra on the data's covariance or correlation matrix.
+
+\begin{tauenv}[frametitle=Example Part A]
+    $\bullet$ Let $p$ be the number of observed variables $X_1, X_2,...,X_p$
+    
+    \vspace{0.2cm}
+    
+    $\bullet$ let $m$ be the number of unobserved common factors $F_1, F_2,...,F_m$ (where $m<p$)
+
+    \vspace{0.2cm}
+    
+    $\bullet$ Standardize observed variables: $\mu=0$, $\sigma^2=1$
+
+    \vspace{0.2cm}
+    
+    $\bullet$ Common factors $F_j$ are uncorrelated with unique factors $\epsilon_i$, AND the unique factors are uncorrelated with each other $Cov(\epsilon_i,\epsilon_j)=0$ for $i \neq j$
+\end{tauenv}
+
+\begin{tauenv}[frametitle=Example Part B]
+
+$$X_i=\lambda_{i1}F_1 + \lambda_{i2}+...+\lambda_{im}F_m+\epsilon_i$$ 
+
+or 
+
+$$\mathbf{X}=\mathbf{\Lambda}\mathbf{F}+ \epsilon$$
+
+$\mathbf{X}$ is p x $1$ vector of observed variables, $\mathbf{\Lambda}$ is p x m matrix of factor loadings, $\mathbf{F}$ is m x 1 vector of factors, $\epsilon$ is p x 1 vector of unique errors
+\vspace{0.1cm}
+
+where,
+
+\vspace{0.1cm}
+
+$\lambda_{ij}$ is \textbf{factor loading} of variable $i$ on factor $j$
+
+\vspace{0.1cm}
+
+$\epsilon_i$ is \textbf{unique factor} (error or specific  variance associated only with $X_i$)
+\end{tauenv}
+%----------------------------------------------------------
+
+\section{}
+
+
+
+\printbibliography
+
+%----------------------------------------------------------
+
+\end{document}

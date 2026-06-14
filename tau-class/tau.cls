@@ -52,6 +52,8 @@
 \RequirePackage{iflang}
 \RequirePackage{fontawesome} 
 \RequirePackage{balance}
+\usepackage{tabularx}
+\usepackage{booktabs}
 
 %----------------------------------------------------------
 % Tau custom packages (location/name)

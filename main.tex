@@ -53,7 +53,7 @@
 \leadauthor{Bryan L.A.}
 
 \begin{abstract}
-    NOTES 2026
+    NOTES
 \end{abstract}
 %----------------------------------------------------------
 
@@ -348,9 +348,147 @@ $\epsilon_i$ is \textbf{unique factor} (error or specific  variance associated o
 \end{tauenv}
 %----------------------------------------------------------
 
-\section{}
+\section{Logic Circuits}
 
+\textbf{Signaling:} Represents information that is transmitted between devices using an electrical quantity (voltage or current).
+\begin{itemize}
+    \item Analog: Continuous, time-varying quantity that corresponds directly to the information it represents. e.g., Barometric pressure sensor $\rightarrow$ output: voltage proportional to pressure. Sound is also a pressure wave that travels through a medium, pressure waves strike the diaphragm in the microphone and it moves back and forth.
+    \item Inductive coupling: Two conductors are said to be inductively coupled or magnetically coupled when they are configured in a way such that change in \textit{current} through one wire induces a \textit{voltage} across the ends of the other wire through electromagnetic induction.
+    \item The movement of the diaphragm is converted to an electric signal. Current travels down the wire to another system that inductively couples the current onto another diaphragm $\rightarrow$ moves back and forth  $\rightarrow$ pressure waves $\rightarrow$ sound.
+\end{itemize}
 
+\begin{itemize}
+    \item Digital: Discreet signaling. Electrical signal is not \textit{directly} the information it represents. Information is encoded.
+    \item 1's and 0's are represented by the electrical signal. Digital values are held in tables.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/analog_digital.png}
+     \caption{Analog vs Digital Signaling. B. J. LaMeres, Introduction to Logic Circuits \& Logic Design with VHDL, 2019}
+    \label{fig:figure3}
+\end{figure}
+
+Digital signals values can be recovered in the presence of noise (as long as noise does not exceed a certain threshold). In contrast, an analog signal is a direct representation of the information being transmitted, and therefore any noise that is present will corrupt the information.
+Not only do digital signals are more resilient to noise but also for the simplicity of the circuitry. An \text{electrical switch} is only needed. With modern transistors it is really easy. They also consume less power.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.30\columnwidth]{figures/transistor.png}
+     \caption{Transistor. https://builtin.com/hardware/transistor}
+    \label{fig:figure4}
+\end{figure}
+
+Given the nature of analog circuitry, more complicated designs are needed to achieve linearity int he presense of environmental variations (e.g., power supply, temperature, fabrication differences).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\columnwidth]{figures/complexity_signals.png}
+     \caption{Analog vs. Digital circuit complexity. B. J. LaMeres, Introduction to Logic Circuits \& Logic Design with VHDL, 2019}
+    \label{fig:figure5}
+\end{figure}
+
+The analog amplifier uses dozens of transistors (in triangle) and two resistors to perform inversion of input. In contrast, the digital inverter uses $2$ transistors that act as switches to perform the inversion.
+
+\subsection{Binary Number Systems}
+
+The hexadecimal system is useful for representing large sets of binary values using a manageable number of symbols.   
+
+\subsubsection{Based-positional system:} systems for representing nummbers where the value of a digit depends on \textbf{both} the digit itself and its \textbf{position} within the number (position dictates value).
+
+\begin{tauenv}[frametitle=Example]
+    In a positional system with base $b$, a number represented by the sequence of digits $d_n,d_{n-1}...d_1 d_0.d_{-1}d_{-2}...d_{-m}$ (where $.$ is \textbf{the radix point}. Left of dot: whole numbers and non-negative exponents from right to left start at $b^0$. Right of dot: Digits are fractions, exponents are negative from left to right start at $b^{-1}$) is evaluated using the polynomial expansion:
+    $$Value = \sum_{i=-m}^{n} d_i \cdot b^i$$
+\end{tauenv}
+
+\begin{table}[H]
+\centering
+\caption{Radix Point Across Different Bases}
+\label{tab:radix_point_systems}
+\small
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{0.10\columnwidth}
+                                >{\raggedright\arraybackslash}p{0.14\columnwidth}
+                                >{\raggedright\arraybackslash}p{0.18\columnwidth}
+                                >{\raggedright\arraybackslash}p{0.12\columnwidth}
+                                X}
+\toprule
+\textbf{Base ($b$)} &
+\textbf{System} &
+\textbf{Point Name} &
+\textbf{Example} &
+\textbf{Interpretation} \\
+\midrule
+$10$ &
+Decimal &
+Decimal point &
+$12.34$ &
+$(1 \cdot 10^1) + (2 \cdot 10^0) + (3 \cdot 10^{-1}) + (4 \cdot 10^{-2})$ \\
+
+$2$ &
+Binary &
+Binary point &
+$10.11$ &
+$(1 \cdot 2^1) + (0 \cdot 2^0) + (1 \cdot 2^{-1}) + (1 \cdot 2^{-2})$ \\
+
+$16$ &
+Hexadecimal &
+Hexadecimal point &
+$A.8$ &
+$(10 \cdot 16^0) + (8 \cdot 16^{-1})$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Emergence}: A system has properties at the whole-system level that are not obvious from the individual parts alone.
+
+$\bullet$ A property is emergent because it is hard to predict from the parts but in principle it comes from their interactions.
+
+\begin{tauenv}[frametitle=Examples Weak Emergence]
+    \begin{itemize}
+        \item Cellular automata
+        \item Ant colonies
+        \item NNs
+        \item Fluid dynamcics
+        \item Financial markets
+    \end{itemize}
+\end{tauenv}
+
+\begin{tauenv}[frametitle=Strong Emergence]
+    A property is emergent in a \textbf{strong} sense if it is not only hard to predict from the parts but also cannot be reduced to or fully explained by the interactions of the parts. It is fundamentally new and irreducible.
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.30\columnwidth]{figures/homeboy.png}
+    \label{fig:figure5}
+\end{figure}
+\end{tauenv}
+
+In binary systems, magnitude scales up quickly;
+
+\vspace{0.4cm}
+
+Binary number:
+$$101101_{2}$$
+
+\vspace{0.2cm}
+
+Positions:
+$$2^5 (32) | 2^4 (16) |  2^3 (8) | 2^2 (4) | 2^1 (2) | 2^0 (1)$$
+
+\vspace{0.2cm}
+
+Therefore, 
+
+$$101101_{2}=(1 \cdot 2^5)+(0 \cdot 2^4)+(1 \cdot 2^3)+(1 \cdot 2^2)+(0 \cdot 2^1)+(1 \cdot 2^0)= 32 + 8 + 4 + 1 = 45$$
+
+\vspace{0.4cm}
+
+Each new bit (digit) doubles the range of numbers that can be represented. e.g., with 3 bits, one can represent numbers from 0 to 7 ($2^3 - 1$) ($-1$ since $0$ is included). With 4 bits, one can represent numbers from 0 to 15 ($2^4 - 1$).
+
+\begin{itemize}
+    \item \textbf{Nibble:} 4 bits, can represent 16 values (0-15)
+    \item \textbf{Byte:} 8 bits, can represent 256 values (0-255)
+    \item \textbf{Words:} Large groupings of bits 
+\end{itemize}
 
 \printbibliography
 
